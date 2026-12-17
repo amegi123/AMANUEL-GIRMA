@@ -1,0 +1,14 @@
+
+> amanuel-girma-portfolio@1.0.0 dev
+> next dev -p 3099
+
+   ▲ Next.js 15.5.31
+   - Local:        http://localhost:3099
+   - Network:      http://172.20.10.2:3099
+
+ ✓ Starting...
+ ✓ Ready in 6.5s
+ ○ Compiling / ...
+ ✓ Compiled / in 20.8s (1477 modules)
+ GET / 200 in 23247ms
+ ✓ Compiled in 2.7s (635 modules)

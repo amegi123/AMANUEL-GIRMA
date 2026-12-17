@@ -4,6 +4,13 @@ import * as React from "react";
 import { motion, useInView } from "framer-motion";
 import { profile } from "@/data/profile";
 
+const SHORT_LABELS: Record<string, string> = {
+  "Software Development Experience": "Years Experience",
+  "Delivered ERP and Software Modules": "Modules Shipped",
+  "Users Supported Across Client Systems": "Users Supported",
+  "Engineers Led": "Engineers Led",
+};
+
 function AnimatedCounter({
   target,
   suffix = "",
@@ -29,7 +36,7 @@ function AnimatedCounter({
       return;
     }
 
-    const duration = 1100;
+    const duration = 1000;
     const startTime = performance.now();
 
     const step = (now: number) => {
@@ -59,21 +66,18 @@ function AnimatedCounter({
 
 export function HeroStats() {
   return (
-    <div className="mt-14 border-t border-border pt-8 lg:mt-20">
-      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-14 border-t border-border/70 pt-8 lg:mt-16">
+      <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
         {profile.stats.map((stat, index) => (
           <motion.div
             key={stat.label}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: index * 0.06 }}
-            className="rounded-lg border border-border/80 bg-card/60 p-5 transition-colors hover:border-border"
+            transition={{ duration: 0.3, delay: index * 0.05 }}
+            className="space-y-1"
           >
-            <dt className="text-xs font-medium text-foreground">
-              {stat.label}
-            </dt>
-            <dd className="mt-2 font-mono text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            <dd className="font-mono text-2xl font-semibold tracking-tight text-accent sm:text-3xl">
               <AnimatedCounter
                 target={stat.numericTarget}
                 suffix={"suffix" in stat ? stat.suffix : ""}
@@ -82,9 +86,9 @@ export function HeroStats() {
                 }
               />
             </dd>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              {stat.detail}
-            </p>
+            <dt className="text-xs text-muted-foreground sm:text-sm">
+              {SHORT_LABELS[stat.label] || stat.label}
+            </dt>
           </motion.div>
         ))}
       </dl>

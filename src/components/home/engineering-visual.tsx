@@ -1,194 +1,255 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
-import {
-  Cpu,
-  Database,
-  Globe,
-  Layers,
-  ShieldCheck,
-  Workflow,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
 
-interface ArchNode {
-  id: string;
-  code: string;
-  stage: string;
-  title: string;
-  tech: string[];
-  snippetTitle: string;
-  snippet: string;
-  icon: React.ComponentType<{ className?: string }>;
+interface Point3D {
+  x: number;
+  y: number;
+  z: number;
 }
 
-const ARCH_NODES: ArchNode[] = [
-  {
-    id: "client",
-    code: "01",
-    stage: "CLIENT & PRESENTATION",
-    title: "Web & Cross-Platform UI",
-    tech: ["Next.js", "React", "TypeScript", "Flutter"],
-    snippetTitle: "app/projects/[slug]/page.tsx",
-    snippet: `const caseStudy = await resolveSystemSpec(slug);
-return <ArchitectureView spec={caseStudy} ssr />;`,
-    icon: Globe,
-  },
-  {
-    id: "gateway",
-    code: "02",
-    stage: "AUTH & VALIDATION GATEWAY",
-    title: "Identity, Schemas & RBAC",
-    tech: ["Better Auth", "Zod", "JWT", "Didit KYC"],
-    snippetTitle: "security/threshold-guard.ts",
-    snippet: `const payload = LeaseContractSchema.parse(req.body);
-await assertRoleQuorum(actor, "PROCUREMENT_TIER_3");`,
-    icon: ShieldCheck,
-  },
-  {
-    id: "services",
-    code: "03",
-    stage: "DOMAIN & AI ORCHESTRATION",
-    title: "Backend, RAG & Payments",
-    tech: ["NestJS", "Laravel", "RAG", "Stripe · Chapa", "n8n"],
-    snippetTitle: "services/rag-payment.service.ts",
-    snippet: `const matches = await ragIndex.retrieveScoped(query, tenantId);
-await billingAdapter.settle({ provider, idempotencyKey });`,
-    icon: Cpu,
-  },
-  {
-    id: "data",
-    code: "04",
-    stage: "DATA & CLOUD INFRASTRUCTURE",
-    title: "Persistence, Cache & Edge",
-    tech: ["PostgreSQL", "Redis", "Docker", "AWS · Cloudflare"],
-    snippetTitle: "infra/ledger-transaction.sql",
-    snippet: `SELECT * FROM issued_tickets WHERE token_hash = $1
-FOR UPDATE NOWAIT; -- atomic single-scan gate lock`,
-    icon: Database,
-  },
+const PHI = (1 + Math.sqrt(5)) / 2;
+
+// Normalized icosahedron vertices
+const RAW_VERTICES: Point3D[] = [
+  { x: -1, y: PHI, z: 0 },
+  { x: 1, y: PHI, z: 0 },
+  { x: -1, y: -PHI, z: 0 },
+  { x: 1, y: -PHI, z: 0 },
+  { x: 0, y: -1, z: PHI },
+  { x: 0, y: 1, z: PHI },
+  { x: 0, y: -1, z: -PHI },
+  { x: 0, y: 1, z: -PHI },
+  { x: PHI, y: 0, z: -1 },
+  { x: PHI, y: 0, z: 1 },
+  { x: -PHI, y: 0, z: -1 },
+  { x: -PHI, y: 0, z: 1 },
+].map((v) => {
+  const len = Math.hypot(v.x, v.y, v.z);
+  return { x: v.x / len, y: v.y / len, z: v.z / len };
+});
+
+const EDGES: [number, number][] = [
+  [0, 1], [0, 5], [0, 7], [0, 10], [0, 11],
+  [1, 5], [1, 7], [1, 8], [1, 9],
+  [2, 3], [2, 4], [2, 6], [2, 10], [2, 11],
+  [3, 4], [3, 6], [3, 8], [3, 9],
+  [4, 5], [4, 9], [4, 11],
+  [5, 9], [5, 11],
+  [6, 7], [6, 8], [6, 10],
+  [7, 8], [7, 10],
+  [8, 9], [10, 11],
 ];
 
+// Inner octahedron for layered 3D depth
+const INNER_VERTICES: Point3D[] = [
+  { x: 0.55, y: 0, z: 0 },
+  { x: -0.55, y: 0, z: 0 },
+  { x: 0, y: 0.55, z: 0 },
+  { x: 0, y: -0.55, z: 0 },
+  { x: 0, y: 0, z: 0.55 },
+  { x: 0, y: 0, z: -0.55 },
+];
+
+const INNER_EDGES: [number, number][] = [
+  [0, 2], [0, 3], [0, 4], [0, 5],
+  [1, 2], [1, 3], [1, 4], [1, 5],
+  [2, 4], [2, 5], [3, 4], [3, 5],
+];
+
+function rotatePoint(p: Point3D, ax: number, ay: number): Point3D {
+  const cosY = Math.cos(ay);
+  const sinY = Math.sin(ay);
+  const x1 = p.x * cosY - p.z * sinY;
+  const z1 = p.x * sinY + p.z * cosY;
+
+  const cosX = Math.cos(ax);
+  const sinX = Math.sin(ax);
+  const y2 = p.y * cosX - z1 * sinX;
+  const z2 = p.y * sinX + z1 * cosX;
+
+  return { x: x1, y: y2, z: z2 };
+}
+
 export function EngineeringVisual() {
-  const [activeId, setActiveId] = React.useState<string>("services");
-  const activeNode =
-    ARCH_NODES.find((node) => node.id === activeId) || ARCH_NODES[2];
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
+  const containerRef = React.useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = React.useState({ x: 0, y: 0 });
+  const pointerTarget = React.useRef({ x: 0, y: 0 });
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let animId = 0;
+    let angleX = 0.35;
+    let angleY = 0.4;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    const draw = () => {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const scale = Math.min(w, h) * 0.34;
+      const fov = 3.2;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const isDark = document.documentElement.classList.contains("dark");
+      const goldRgb = isDark ? "230, 184, 76" : "180, 128, 22";
+      const softRgb = isDark ? "250, 225, 150" : "120, 82, 12";
+
+      // Subtle ambient radial core
+      const radial = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 1.35);
+      radial.addColorStop(0, `rgba(${goldRgb}, ${isDark ? 0.18 : 0.12})`);
+      radial.addColorStop(0.6, `rgba(${goldRgb}, 0.04)`);
+      radial.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = radial;
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * 1.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!prefersReduced) {
+        angleY += 0.0045 + pointerTarget.current.x * 0.008;
+        angleX += 0.002 + pointerTarget.current.y * 0.006;
+      }
+
+      const project = (p: Point3D) => {
+        const zFactor = fov / (fov - p.z);
+        return {
+          x: cx + p.x * scale * zFactor,
+          y: cy + p.y * scale * zFactor,
+          z: p.z,
+          scale: zFactor,
+        };
+      };
+
+      // Inner octahedron (counter-rotating)
+      const innerProjected = INNER_VERTICES.map((v) =>
+        project(rotatePoint(v, -angleX * 1.2, -angleY * 1.4))
+      );
+
+      for (const [i, j] of INNER_EDGES) {
+        const a = innerProjected[i];
+        const b = innerProjected[j];
+        const alpha = 0.2 + ((a.z + b.z) * 0.5 + 0.6) * 0.18;
+        ctx.strokeStyle = `rgba(${softRgb}, ${Math.max(0.12, alpha)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      // Outer icosahedron
+      const outerProjected = RAW_VERTICES.map((v) =>
+        project(rotatePoint(v, angleX, angleY))
+      );
+
+      for (const [i, j] of EDGES) {
+        const a = outerProjected[i];
+        const b = outerProjected[j];
+        const depth = (a.z + b.z) * 0.5;
+        const alpha = Math.max(0.14, Math.min(0.88, 0.45 + depth * 0.42));
+        ctx.strokeStyle = `rgba(${goldRgb}, ${alpha})`;
+        ctx.lineWidth = depth > 0.2 ? 1.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      // Glowing 3D vertices
+      for (const p of outerProjected) {
+        const alpha = Math.max(0.25, Math.min(1, 0.55 + p.z * 0.45));
+        const radius = Math.max(2, p.scale * 2.6);
+        ctx.fillStyle = `rgba(${softRgb}, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!prefersReduced) {
+        animId = requestAnimationFrame(draw);
+      }
+    };
+
+    draw();
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(animId);
+    };
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    pointerTarget.current = { x: nx, y: ny };
+    setTilt({ x: -ny * 10, y: nx * 10 });
+  };
+
+  const handleMouseLeave = () => {
+    pointerTarget.current = { x: 0, y: 0 };
+    setTilt({ x: 0, y: 0 });
+  };
 
   return (
     <div
-      className="relative rounded-xl border border-border bg-card/95 p-4 shadow-sm sm:p-6"
-      aria-label="Interactive software system architecture diagram"
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ perspective: "1100px" }}
+      className="relative flex h-[340px] w-full items-center justify-center sm:h-[400px]"
+      aria-label="Interactive 3D architectural geometry"
     >
-      {/* Top window bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3.5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-border" />
-            <span className="h-2.5 w-2.5 rounded-full bg-border" />
-            <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
-          </div>
-          <span className="font-mono text-[11px] tracking-wider text-muted-foreground">
-            AG // PRODUCTION SYSTEM TOPOLOGY
-          </span>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded border border-border bg-background-secondary px-2 py-0.5 font-mono text-[10px] text-accent-cyan">
-          <Workflow className="h-3 w-3" />
-          INTERACTIVE NODES
-        </span>
-      </div>
+      <div
+        style={{
+          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          transformStyle: "preserve-3d",
+        }}
+        className="golden-glow relative flex h-full w-full items-center justify-center rounded-2xl border border-border/80 bg-card/60 backdrop-blur-sm transition-transform duration-200 ease-out"
+      >
+        <canvas
+          ref={canvasRef}
+          className="h-full w-full rounded-2xl"
+        />
 
-      {/* Connected Architecture Flow */}
-      <div className="relative mt-4 space-y-2.5">
-        {/* Vertical data spine */}
+        {/* Minimal 3D Floating Layer Badges */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-6 left-[1.35rem] top-6 w-px bg-border"
+          style={{ transform: "translateZ(28px)" }}
+          className="pointer-events-none absolute left-5 top-5 rounded-full border border-border/80 bg-background/80 px-3 py-1 font-mono text-[10px] tracking-widest text-accent backdrop-blur-md"
         >
-          <motion.div
-            className="h-8 w-px bg-gradient-to-b from-transparent via-accent to-accent-cyan"
-            animate={{ y: [0, 210, 0] }}
-            transition={{
-              duration: 5.5,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+          SYSTEM ARCHITECTURE
         </div>
 
-        {ARCH_NODES.map((node) => {
-          const Icon = node.icon;
-          const isSelected = node.id === activeId;
-
-          return (
-            <button
-              key={node.id}
-              type="button"
-              onClick={() => setActiveId(node.id)}
-              onMouseEnter={() => setActiveId(node.id)}
-              aria-pressed={isSelected}
-              className={cn(
-                "group relative flex w-full items-start gap-3.5 rounded-lg border p-3 text-left transition-all duration-150",
-                isSelected
-                  ? "border-accent/50 bg-background-secondary/95"
-                  : "border-border/70 bg-background/40 hover:border-border hover:bg-background-secondary/50"
-              )}
-            >
-              <div
-                className={cn(
-                  "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border font-mono text-xs transition-colors",
-                  isSelected
-                    ? "border-accent bg-accent/15 text-accent"
-                    : "border-border bg-card text-muted-foreground group-hover:text-foreground"
-                )}
-              >
-                <Icon className="h-4 w-4" />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] tracking-widest text-muted-foreground">
-                    {node.code} · {node.stage}
-                  </span>
-                  {isSelected && (
-                    <span className="font-mono text-[10px] text-accent-cyan">
-                      ACTIVE LAYER
-                    </span>
-                  )}
-                </div>
-                <p className="mt-0.5 text-sm font-medium text-foreground">
-                  {node.title}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {node.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded border border-border/80 bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Floating Live Code Inspection Panel */}
-      <div className="mt-4 overflow-hidden rounded-lg border border-border bg-[#0C0C10] text-zinc-200">
-        <div className="flex items-center justify-between border-b border-zinc-800/90 bg-[#121218] px-3 py-1.5">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
-            <Layers className="h-3 w-3 text-accent" />
-            {activeNode.snippetTitle}
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-            TypeScript / SQL
-          </span>
+        <div
+          style={{ transform: "translateZ(24px)" }}
+          className="pointer-events-none absolute bottom-5 right-5 flex items-center gap-2 rounded-full border border-border/80 bg-background/80 px-3 py-1 font-mono text-[10px] text-muted-foreground backdrop-blur-md"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <span>FULL-STACK · AI · SAAS</span>
         </div>
-        <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-relaxed text-zinc-300">
-          <code>{activeNode.snippet}</code>
-        </pre>
       </div>
     </div>
   );

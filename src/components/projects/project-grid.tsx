@@ -64,7 +64,7 @@ export function ProjectGrid() {
       ) : (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} layout="grid" />
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       )}

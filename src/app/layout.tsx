@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { BackToTop } from "@/components/layout/back-to-top";
+import { CustomCursor } from "@/components/layout/custom-cursor";
 import { AnalyticsScripts } from "@/components/layout/analytics";
 import {
   constructMetadata,
@@ -66,6 +67,7 @@ export default function RootLayout({
             </main>
             <Footer />
             <BackToTop />
+            <CustomCursor />
           </div>
           <AnalyticsScripts />
         </ThemeProvider>

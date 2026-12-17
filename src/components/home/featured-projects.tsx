@@ -1,85 +1,85 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { homepageFeaturedProjects, projects } from "@/data/projects";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { projects } from "@/data/projects";
 import { Button } from "@/components/ui/button";
-import { ProjectCard } from "@/components/projects/project-card";
 
 export function FeaturedProjects() {
-  const primaryShowcase = homepageFeaturedProjects.filter(
-    (p) => p.featuredTier === "primary"
-  );
-  const secondaryShowcase = homepageFeaturedProjects.filter(
-    (p) => p.featuredTier === "secondary"
-  );
+  const featured = projects.slice(0, 4);
 
   return (
-    <section className="border-b border-border py-20 md:py-24">
+    <section className="border-b border-border/70 py-20">
       <div className="container">
-        {/* Editorial Section Header */}
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl space-y-2.5">
-            <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent">
-              Portfolio & Case Studies
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-1">
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+              Selected Work
             </p>
             <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Selected Engineering Work
+              Featured Projects
             </h2>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Products, platforms, and enterprise systems I&apos;ve helped design,
-              engineer, and deliver.
-            </p>
           </div>
 
-          <Button asChild variant="outline">
+          <Button asChild variant="ghost" size="sm">
             <Link href="/projects">
-              <span>View All {projects.length} Case Studies</span>
+              <span>All Projects</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         </div>
 
-        {/* Large Asymmetric Featured Projects (01 - 03) */}
-        <div className="mt-12 space-y-6">
-          {primaryShowcase.map((project, index) => (
-            <ProjectCard
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {featured.map((project) => (
+            <article
               key={project.id}
-              project={project}
-              layout="featured-split"
-              reverseSplit={index % 2 === 1}
-            />
-          ))}
-        </div>
+              className="group flex flex-col justify-between rounded-xl border border-border bg-card p-6 transition-all hover:border-accent/50"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs text-accent">
+                    {project.category}
+                  </span>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} live`}
+                      className="text-muted-foreground transition-colors hover:text-accent"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
 
-        {/* Asymmetric Secondary Grid (04 - 08) */}
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {secondaryShowcase.map((project) => (
-            <ProjectCard key={project.id} project={project} layout="grid" />
-          ))}
+                <h3 className="text-xl font-semibold tracking-tight text-foreground">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="transition-colors group-hover:text-accent"
+                  >
+                    {project.title}
+                  </Link>
+                </h3>
 
-          {/* Explore Remaining Systems Card */}
-          <div className="flex flex-col justify-between rounded-xl border border-dashed border-border bg-background-secondary/50 p-6">
-            <div className="space-y-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-accent-cyan">
-                + {projects.length - homepageFeaturedProjects.length} Additional Case Studies
-              </span>
-              <h3 className="text-xl font-semibold text-foreground">
-                Healthcare, ERPNext Procurement, InsurTech & Mobile Systems
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Explore full engineering case studies for DENT, Headless CMS,
-                Wedet App, MamaCare, JSI ERPNext Procurement Workflows, Zemen
-                Insurance SaaS, and Zagoal.
-              </p>
-            </div>
-            <div className="pt-6">
-              <Button asChild variant="default" className="w-full">
-                <Link href="/projects">
-                  <span>Browse Complete Project Archive</span>
-                  <ArrowRight className="h-4 w-4" />
+                <p className="line-clamp-2 text-sm text-muted-foreground">
+                  {project.shortDescription}
+                </p>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4">
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {project.technologies.slice(0, 3).join(" · ")}
+                </span>
+
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-foreground transition-colors hover:text-accent"
+                >
+                  <span>Case Study</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              </Button>
-            </div>
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

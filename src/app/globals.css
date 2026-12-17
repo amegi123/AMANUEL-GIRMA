@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Light theme (#FAFAFA, #F4F4F5, #FFFFFF, #18181B, #71717A, #E4E4E7) */
+    /* Light theme */
     --background: 0 0% 98%;
     --background-secondary: 240 4.8% 95.9%;
     --foreground: 240 5.9% 10%;
@@ -18,40 +18,40 @@
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
-    --accent: 262 83% 58%;
+    --accent: 38 92% 45%;
     --accent-foreground: 0 0% 98%;
-    --accent-cyan: 192 91% 36%;
+    --accent-cyan: 43 74% 49%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
-    --ring: 262 83% 58%;
-    --radius: 0.5rem;
+    --ring: 43 74% 49%;
+    --radius: 0.625rem;
   }
 
   .dark {
-    /* Dark theme (#09090B, #111114, #151519, #FAFAFA, #A1A1AA, #27272A, #8B5CF6, #06B6D4) */
-    --background: 240 10% 3.9%;
-    --background-secondary: 240 8% 7.3%;
-    --foreground: 0 0% 98%;
-    --card: 240 8.8% 9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 8.8% 9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 10% 3.9%;
-    --secondary: 240 8% 7.3%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 8% 7.3%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 258 90% 66%;
-    --accent-foreground: 0 0% 98%;
-    --accent-cyan: 189 94% 43%;
+    /* Golden Dark Theme */
+    --background: 240 10% 4%;
+    --background-secondary: 240 8% 7%;
+    --foreground: 45 20% 96%;
+    --card: 240 8% 8.5%;
+    --card-foreground: 45 20% 96%;
+    --popover: 240 8% 8.5%;
+    --popover-foreground: 45 20% 96%;
+    --primary: 43 76% 58%;
+    --primary-foreground: 240 10% 6%;
+    --secondary: 240 6% 11%;
+    --secondary-foreground: 45 20% 96%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 62%;
+    --accent: 43 78% 58%;
+    --accent-foreground: 240 10% 6%;
+    --accent-cyan: 38 90% 65%;
     --destructive: 0 62.8% 50.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 258 90% 66%;
+    --border: 42 18% 18%;
+    --input: 42 18% 20%;
+    --ring: 43 78% 58%;
   }
 }
 
@@ -66,29 +66,45 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-accent/20 selection:text-foreground;
+    @apply bg-background text-foreground antialiased selection:bg-accent/25 selection:text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
   }
 
-  /* Focus ring accessibility */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  a,
+  button,
+  [role="button"],
+  select,
+  input[type="submit"] {
+    cursor: pointer;
+  }
+}
+
+/* Custom desktop pointer cursor */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
   }
 }
 
 /* Subtle engineering grid mask */
 .engineering-grid {
-  background-size: 40px 40px;
+  background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 25%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 25%, #000 45%, transparent 100%);
+    linear-gradient(to right, hsl(var(--border) / 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / 0.25) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
 }
 
-.hairline-card {
-  @apply rounded-lg border border-border bg-card transition-colors duration-200;
+/* Subtle golden surface sheen in dark mode */
+.dark .golden-glow {
+  box-shadow: 0 0 40px -15px hsl(43 78% 58% / 0.16);
 }
 
 /* Reduced motion compliance */
