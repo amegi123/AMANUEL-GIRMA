@@ -1,0 +1,27 @@
+---
+title: "Article Title Here"
+excerpt: "Concise technical summary for the Engineering Journal index and Open Graph metadata."
+date: "2026-12-17"
+category: "Software Architecture"
+tags:
+  - "Next.js"
+  - "NestJS"
+  - "PostgreSQL"
+status: "draft"
+---
+
+## Context & Problem Statement
+
+Author your engineering article in standard Markdown / MDX here. To publish an entry live to `/journal` and `/journal/[slug]`:
+
+1. Copy `_template.mdx` to `your-article-slug.mdx` in `src/content/journal/`.
+2. Set `status: "published"` in the YAML frontmatter.
+3. Include real code snippets, architecture trade-offs, and production lessons.
+
+```typescript
+export interface WebhookVerificationResult {
+  verified: boolean;
+  provider: "stripe" | "chapa";
+  idempotencyKey: string;
+}
+```
