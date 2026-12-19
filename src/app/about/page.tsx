@@ -12,7 +12,7 @@ import { MaryJoyAward } from "@/components/about/mary-joy-award";
 export const metadata: Metadata = constructMetadata({
   title: "About — Beyond Writing Code",
   description:
-    "Learn about Amanuel Girma Bekele — Full-Stack Software Engineer, Co-Founder & CTO, Technical Lead, and AI Solutions Builder based in Addis Ababa, Ethiopia.",
+    "Learn about Amanuel Girma Bekele — Full-Stack Developer, Co-Founder & CTO, Technical Lead, and AI Solutions Builder based in Addis Ababa, Ethiopia.",
   path: "/about",
 });
 

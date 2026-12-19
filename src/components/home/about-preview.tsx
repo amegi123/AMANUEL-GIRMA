@@ -16,7 +16,7 @@ export function AboutPreview() {
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-border/80">
                 <Image
                   src="/images/amanuel-about.jpg"
-                  alt="Amanuel Girma Bekele — Full-Stack Software Engineer and Technical Lead"
+                  alt="Amanuel Girma Bekele — Full-Stack Developer"
                   fill
                   sizes="(max-width: 768px) 320px, 350px"
                   className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"

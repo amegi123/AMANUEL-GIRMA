@@ -14,7 +14,7 @@ const HEADLINE_WORDS = [
 ];
 
 const ROLES = [
-  "Full-Stack Software Engineer",
+  "Full-Stack Developer",
   "Technical Lead",
   "AI Solutions Builder",
 ];

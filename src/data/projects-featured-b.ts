@@ -232,7 +232,7 @@ export const featuredProjectsPartB: Project[] = [
     category: "Developer Tools / Content SaaS",
     filterCategory: "SaaS & Platforms",
     featuredOnHome: false,
-    role: "Full-Stack Software Engineer",
+    role: "Full-Stack Developer",
     mainContribution:
       "Built the Next.js and TypeScript editorial studio, RBAC permission matrices, draft-to-published workflow states, and content delivery APIs.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "RBAC", "REST / GraphQL APIs"],
@@ -255,7 +255,7 @@ export const featuredProjectsPartB: Project[] = [
         "Support predictable draft, review, scheduled, and published lifecycle states.",
       ],
       myRole:
-        "Full-Stack Software Engineer designing the TypeScript content studio, RBAC enforcement, editorial state transitions, and Vercel deployment.",
+        "Full-Stack Developer designing the TypeScript content studio, RBAC enforcement, editorial state transitions, and Vercel deployment.",
       teamCollaboration:
         "Engineered with modular TypeScript patterns focused on clean editorial UX and developer-friendly API schemas.",
       technicalChallenges: [
@@ -323,7 +323,7 @@ export const featuredProjectsPartB: Project[] = [
     category: "Travel & Hospitality / Marketplace",
     filterCategory: "SaaS & Platforms",
     featuredOnHome: false,
-    role: "Full-Stack Software Engineer",
+    role: "Full-Stack Developer",
     mainContribution:
       "Built the Next.js discovery and reservation platform, Supabase authentication and relational backend integration, and Dockerized local/CI environment.",
     technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Docker", "Tailwind CSS"],
@@ -346,7 +346,7 @@ export const featuredProjectsPartB: Project[] = [
         "Ensure consistent engineering environments with Docker and managed Supabase PostgreSQL.",
       ],
       myRole:
-        "Full-Stack Software Engineer building the Next.js frontend, Supabase auth/database policies, reservation flows, and Docker container configuration.",
+        "Full-Stack Developer building the Next.js frontend, Supabase auth/database policies, reservation flows, and Docker container configuration.",
       teamCollaboration:
         "Coordinated product UX, database schema policies, and Vercel/Docker delivery workflows.",
       technicalChallenges: [

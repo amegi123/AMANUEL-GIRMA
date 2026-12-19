@@ -7,15 +7,15 @@ export const SITE_URL = (
 
 export const PRIMARY_KEYWORDS = [
   "Amanuel Girma Bekele",
-  "Full-Stack Software Engineer Ethiopia",
-  "Software Engineer Addis Ababa",
+  "Full-Stack Developer Ethiopia",
+  "Full-Stack Developer Addis Ababa",
   "Next.js Developer",
   "SaaS Developer",
-  "AI Solutions Engineer",
+  "AI Solutions Builder",
   "Technical Lead Ethiopia",
   "NestJS Developer",
-  "Laravel Engineer",
-  "Enterprise Software Architect",
+  "Laravel Developer",
+  "Enterprise Systems Architect",
 ];
 
 interface ConstructMetadataOptions {
@@ -37,7 +37,7 @@ export function constructMetadata({
 }: ConstructMetadataOptions = {}): Metadata {
   const fullTitle = title
     ? `${title} — ${profile.name}`
-    : `${profile.name} | Full-Stack Software Engineer, Technical Lead & AI Solutions Builder`;
+    : `${profile.name} | Full-Stack Developer`;
 
   const canonicalUrl = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`.replace(
     /\/$/,
@@ -91,7 +91,7 @@ export function getPersonSchema() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
-    jobTitle: "Full-Stack Software Engineer, Technical Lead & AI Solutions Builder",
+    jobTitle: "Full-Stack Developer",
     description: profile.positioning,
     url: SITE_URL,
     address: {
@@ -134,7 +134,7 @@ export function getWebsiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: `${profile.name} — Software Engineering Portfolio`,
+    name: `${profile.name} — Full-Stack Developer Portfolio`,
     url: SITE_URL,
     description: profile.positioning,
     author: {

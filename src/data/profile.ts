@@ -1,9 +1,9 @@
 export const profile = {
   name: "Amanuel Girma Bekele",
   shortName: "AMANUEL GIRMA",
-  title: "Full-Stack Software Engineer | Technical Lead | AI Solutions Builder",
+  title: "Full-Stack Developer",
   roles: [
-    "Full-Stack Software Engineer",
+    "Full-Stack Developer",
     "Technical Lead",
     "AI Solutions Builder",
   ],
@@ -28,7 +28,7 @@ export const profile = {
   hero: {
     heading: "Building software that solves real-world problems.",
     description:
-      "I'm Amanuel Girma Bekele, a Full-Stack Software Engineer and Technical Lead focused on building scalable SaaS platforms, enterprise applications, AI-powered systems, and modern digital products.",
+      "I'm Amanuel Girma Bekele, a Full-Stack Developer focused on building scalable SaaS platforms, enterprise applications, AI-powered systems, and modern digital products.",
     supporting:
       "From architecture and backend engineering to frontend experiences and production deployment, I turn complex technical requirements into reliable software.",
   },
@@ -66,7 +66,7 @@ export const profile = {
   about: {
     title: "Beyond Writing Code.",
     intro: [
-      "I'm Amanuel Girma Bekele, a software engineer passionate about designing and building systems that solve meaningful problems.",
+      "I'm Amanuel Girma Bekele, a Full-Stack Developer passionate about designing and building systems that solve meaningful problems.",
       "My engineering journey spans full-stack development, enterprise application engineering, SaaS architecture, AI solutions, and technical leadership.",
       "I've worked with consulting firms, software companies, startups, and international teams, contributing to products that support businesses, organizations, and users.",
       "I enjoy working across the entire software lifecycle — understanding business requirements, designing architectures, building applications, integrating services, and deploying production-ready systems.",

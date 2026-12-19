@@ -12,7 +12,7 @@ export const featuredProjectsPartA: Project[] = [
     filterCategory: "SaaS & Platforms",
     featuredOnHome: true,
     featuredTier: "primary",
-    role: "Full-Stack Software Engineer & Technical Architect",
+    role: "Full-Stack Developer & Technical Architect",
     mainContribution:
       "Architected end-to-end event marketplace workflows, QR digital ticket issuance and gate validation, organizer dashboards, bulk SMS/invitation delivery, and payment integration.",
     technologies: [
@@ -50,7 +50,7 @@ export const featuredProjectsPartA: Project[] = [
         "Ensure atomic gate scanning so no single ticket QR payload can be redeemed more than once.",
       ],
       myRole:
-        "Full-Stack Software Engineer & Technical Architect responsible for domain modeling, ticketing lifecycle logic, payment/SMS service integration, organizer dashboard engineering, and gate scanning validation flows.",
+        "Full-Stack Developer & Technical Architect responsible for domain modeling, ticketing lifecycle logic, payment/SMS service integration, organizer dashboard engineering, and gate scanning validation flows.",
       teamCollaboration:
         "Collaborated closely with product stakeholders, UI designers, payment/telecom integration partners, and engineering team members to align checkout reliability with real venue entry operations.",
       technicalChallenges: [
@@ -314,7 +314,7 @@ export const featuredProjectsPartA: Project[] = [
     filterCategory: "Fintech & GovTech",
     featuredOnHome: true,
     featuredTier: "primary",
-    role: "Full-Stack Software Engineer",
+    role: "Full-Stack Developer",
     mainContribution:
       "Engineered hardened multi-step investor onboarding, Better Auth session security, strict Zod validation schemas, and automated Didit KYC identity verification flows.",
     technologies: ["Next.js", "NestJS", "TypeScript", "Better Auth", "Zod", "Didit KYC", "PostgreSQL"],
@@ -339,7 +339,7 @@ export const featuredProjectsPartA: Project[] = [
         "Provide transparent onboarding progress and verification status feedback to token holders.",
       ],
       myRole:
-        "Full-Stack Software Engineer responsible for authentication integration, multi-step onboarding UX, shared validation schemas, KYC verification lifecycle handling, and investor dashboard workflows.",
+        "Full-Stack Developer responsible for authentication integration, multi-step onboarding UX, shared validation schemas, KYC verification lifecycle handling, and investor dashboard workflows.",
       teamCollaboration:
         "Worked alongside compliance stakeholders and backend/frontend engineers to align KYC state transitions with regulatory onboarding checklists.",
       technicalChallenges: [
@@ -587,7 +587,7 @@ export const featuredProjectsPartA: Project[] = [
     filterCategory: "Enterprise & ERP",
     featuredOnHome: true,
     featuredTier: "secondary",
-    role: "Full-Stack Software Engineer",
+    role: "Full-Stack Developer",
     mainContribution:
       "Engineered structured donor lifecycle records, contribution ledgers, multi-role administrative permissions, and financial reporting workflows.",
     technologies: ["Next.js", "Laravel", "TypeScript", "MySQL", "Tailwind CSS", "RBAC"],
@@ -612,7 +612,7 @@ export const featuredProjectsPartA: Project[] = [
         "Standardize receipting, verification, and periodic donor reporting workflows.",
       ],
       myRole:
-        "Full-Stack Software Engineer responsible for relational donor/ledger modeling, RBAC permission enforcement, administrative workflow interfaces, and reporting exports.",
+        "Full-Stack Developer responsible for relational donor/ledger modeling, RBAC permission enforcement, administrative workflow interfaces, and reporting exports.",
       teamCollaboration:
         "Collaborated directly with organizational finance officers, program coordinators, and the HALINK engineering team to reflect institutional accounting workflows.",
       technicalChallenges: [
