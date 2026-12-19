@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/hero";
+import { AboutPreview } from "@/components/home/about-preview";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { EnterpriseHalinkSection } from "@/components/home/enterprise-halink-section";
 import { ExperiencePreview } from "@/components/home/experience-preview";
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <AboutPreview />
       <FeaturedProjects />
       <EnterpriseHalinkSection />
       <ExperiencePreview />

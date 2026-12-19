@@ -306,8 +306,8 @@ export function Hero3DBackground() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <canvas ref={canvasRef} className="h-full w-full" />
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-background/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/45" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/55 via-background/45 to-background" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_42%,hsl(var(--background)/0.65)_0%,transparent_100%)]" />
     </div>
   );
 }

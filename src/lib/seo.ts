@@ -52,6 +52,10 @@ export function constructMetadata({
     authors: [{ name: profile.name, url: SITE_URL }],
     creator: profile.name,
     publisher: profile.name,
+    icons: {
+      icon: "/images/amanuel-girma.jpg",
+      apple: "/images/amanuel-girma.jpg",
+    },
     alternates: {
       canonical: canonicalUrl,
     },

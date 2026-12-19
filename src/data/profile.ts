@@ -10,13 +10,13 @@ export const profile = {
   location: "Addis Ababa, Ethiopia",
   availability: "AVAILABLE FOR SELECTED OPPORTUNITIES",
   portfolioUrl:
-    process.env.NEXT_PUBLIC_SITE_URL || "https://halink.et/portfolio",
+    process.env.NEXT_PUBLIC_SITE_URL || "https://amanuel-girma-7m7p-rho.vercel.app",
   halinkPortfolioUrl: "https://halink.et/portfolio",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "amanuel@halink.et",
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+251 911 000 000",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "amanuelgirmabekele1@gmail.com",
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "0939039519",
   socials: {
     github:
-      process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/amanuelgirma",
+      process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/amegi123",
     linkedin:
       process.env.NEXT_PUBLIC_LINKEDIN_URL ||
       "https://www.linkedin.com/in/amanuel-girma-bekele",

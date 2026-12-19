@@ -75,7 +75,7 @@ export function HeroStats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.3, delay: index * 0.05 }}
-            className="space-y-1"
+            className="space-y-1 text-center"
           >
             <dd className="font-mono text-2xl font-semibold tracking-tight text-accent sm:text-3xl">
               <AnimatedCounter

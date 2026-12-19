@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 
 export function FeaturedProjects() {
   const featured = projects.slice(0, 4);
@@ -9,30 +10,32 @@ export function FeaturedProjects() {
   return (
     <section className="border-b border-border/70 py-20">
       <div className="container">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-1">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
-              Selected Work
-            </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Featured Projects
-            </h2>
-          </div>
+        <Reveal>
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="space-y-1">
+              <p className="font-mono text-xs uppercase tracking-widest text-accent">
+                Selected Work
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                Featured Projects
+              </h2>
+            </div>
 
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/projects">
-              <span>All Projects</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/projects">
+                <span>All Projects</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </Reveal>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {featured.map((project) => (
-            <article
-              key={project.id}
-              className="group flex flex-col justify-between rounded-xl border border-border bg-card p-6 transition-all hover:border-accent/50"
-            >
+          {featured.map((project, index) => (
+            <Reveal key={project.id} delay={index * 0.07}>
+              <article
+                className="group flex h-full flex-col justify-between rounded-xl border border-border bg-card p-6 transition-all hover:border-accent/50"
+              >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs text-accent">
@@ -78,7 +81,8 @@ export function FeaturedProjects() {
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

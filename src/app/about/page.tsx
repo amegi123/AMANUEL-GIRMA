@@ -7,6 +7,7 @@ import { academicLeadership, education } from "@/data/education";
 import { certifications } from "@/data/certifications";
 import { constructMetadata } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
+import { MaryJoyAward } from "@/components/about/mary-joy-award";
 
 export const metadata: Metadata = constructMetadata({
   title: "About — Beyond Writing Code",
@@ -52,7 +53,7 @@ export default function AboutPage() {
             <div className="golden-glow relative w-full max-w-[300px] overflow-hidden rounded-2xl border border-accent/40 bg-card p-2">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-border">
                 <Image
-                  src="/images/amanuel-girma.jpg"
+                  src="/images/amanuel-about.jpg"
                   alt="Amanuel Girma Bekele"
                   fill
                   sizes="300px"
@@ -63,6 +64,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Mary Joy Ethiopia Recognition & Award */}
+      <MaryJoyAward />
 
       {/* Philosophy & Focus */}
       <section className="py-16 md:py-20">

@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText, Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -56,16 +57,27 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
       className="fixed inset-0 z-50 lg:hidden"
     >
       <div
-        className="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-background/80 backdrop-blur-md transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between border-l border-border bg-card p-6 shadow-xl">
+      <div className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col justify-between border-l border-border bg-card/95 p-6 shadow-2xl backdrop-blur-xl">
         <div>
-          <div className="flex items-center justify-between border-b border-border pb-4">
-            <span className="font-mono text-xs font-semibold tracking-widest text-foreground">
-              {profile.shortName}
-            </span>
+          <div className="flex items-center justify-between border-b border-border/80 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="relative h-8 w-8 overflow-hidden rounded-full border border-accent/50 bg-accent/10">
+                <Image
+                  src="/images/amanuel-girma.jpg"
+                  alt={profile.name}
+                  fill
+                  sizes="32px"
+                  className="object-cover object-top"
+                />
+              </span>
+              <span className="font-mono text-xs font-semibold tracking-widest text-foreground">
+                {profile.shortName}
+              </span>
+            </div>
             <Button
               variant="ghost"
               size="icon"
@@ -76,7 +88,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
             </Button>
           </div>
 
-          <nav aria-label="Mobile primary" className="mt-6 flex flex-col space-y-1">
+          <nav aria-label="Mobile primary" className="mt-6 flex flex-col space-y-1.5">
             {MAIN_NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -89,9 +101,9 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                   onClick={onClose}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors",
                     isActive
-                      ? "bg-secondary text-foreground border border-border"
+                      ? "border border-accent/30 bg-accent/10 text-accent"
                       : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                   )}
                 >
@@ -105,13 +117,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-border pt-5">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            <span className="font-mono text-[11px] tracking-wider text-muted-foreground">
-              {profile.availability}
-            </span>
-          </div>
+        <div className="space-y-3 border-t border-border/80 pt-5">
           <div className="grid grid-cols-2 gap-2.5">
             <Button asChild variant="outline" size="sm" onClick={onClose}>
               <Link href="/resume">
@@ -138,7 +144,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = React.useState(false);
 
   React.useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
+    const handleScroll = () => setScrolled(window.scrollY > 16);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -146,33 +152,39 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={cn(
-          "sticky top-0 z-40 w-full border-b transition-colors duration-200",
-          scrolled
-            ? "border-border bg-background/85 backdrop-blur-md"
-            : "border-border/50 bg-background/70 backdrop-blur-sm"
-        )}
-      >
-        <div className="container flex h-16 items-center justify-between gap-4">
+      <header className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-6">
+        <div
+          className={cn(
+            "mx-auto flex h-14 max-w-[1240px] items-center justify-between gap-4 rounded-2xl border px-4 transition-all duration-300 sm:px-5",
+            scrolled
+              ? "border-accent/25 bg-card/90 shadow-lg shadow-black/15 backdrop-blur-xl dark:shadow-black/40"
+              : "border-border/70 bg-card/75 backdrop-blur-md"
+          )}
+        >
           {/* Left: Brand Identity */}
           <Link
             href="/"
-            className="group inline-flex items-center gap-2.5 focus-visible:rounded-sm"
+            className="group relative z-10 inline-flex items-center gap-2.5 focus-visible:rounded-md"
             aria-label={`${profile.name} — Home`}
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded border border-border bg-card font-mono text-xs font-semibold text-foreground transition-colors group-hover:border-accent/60 group-hover:text-accent">
-              AG
+            <span className="relative h-8 w-8 overflow-hidden rounded-full border border-accent/50 bg-accent/10 transition-all duration-200 group-hover:border-accent group-hover:ring-2 group-hover:ring-accent/30">
+              <Image
+                src="/images/amanuel-girma.jpg"
+                alt={profile.name}
+                fill
+                sizes="32px"
+                className="object-cover object-top"
+              />
             </span>
-            <span className="font-mono text-xs font-semibold tracking-[0.16em] text-foreground">
+            <span className="hidden font-mono text-xs font-semibold tracking-[0.16em] text-foreground sm:inline">
               {profile.shortName}
             </span>
           </Link>
 
-          {/* Center: Primary Navigation */}
+          {/* Center: Floating Navigation Pill */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-1 rounded-md border border-border/70 bg-background-secondary/70 p-1 lg:flex"
+            className="relative z-10 hidden items-center gap-1 rounded-full border border-border/70 bg-background/70 p-1 lg:flex"
           >
             {MAIN_NAV_ITEMS.map((item) => {
               const isActive =
@@ -186,10 +198,10 @@ export function Navbar() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "rounded px-3 py-1.5 text-xs font-medium transition-colors",
+                    "rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200",
                     isActive
-                      ? "bg-card text-foreground shadow-sm border border-border/80"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-accent text-accent-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
                   )}
                 >
                   {item.label}
@@ -202,32 +214,34 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
 
-            <Button
-              asChild
-              variant="ghost"
-              size="sm"
+            <Link
+              href="/resume"
               className={cn(
-                "hidden sm:inline-flex font-mono text-xs",
-                pathname === "/resume" && "bg-secondary text-foreground"
+                "hidden rounded-lg px-3 py-1.5 font-mono text-xs transition-colors sm:inline-flex",
+                pathname === "/resume"
+                  ? "bg-secondary text-accent"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
-              <Link href="/resume">Resume</Link>
-            </Button>
+              Resume
+            </Link>
 
             <Button
               asChild
-              variant="default"
               size="sm"
-              className="hidden sm:inline-flex text-xs"
+              className="hidden rounded-full px-4 text-xs sm:inline-flex"
             >
-              <Link href="/contact">Contact</Link>
+              <Link href="/contact">
+                <span>Contact</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </Button>
 
             <Button
               type="button"
               variant="outline"
               size="icon"
-              className="h-9 w-9 lg:hidden"
+              className="h-9 w-9 rounded-lg lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
